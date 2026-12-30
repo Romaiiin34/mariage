@@ -625,45 +625,46 @@ section {
       method="POST"
     >
 
-      <div class="form-group">
-        <label for="nom">Nom & Prénom :</label>
-        <input
-          type="text"
-          id="nom"
-          name="nom"
-          required
-          placeholder="Votre nom et prénom"
-        >
-      </div>
 
-      <div class="form-group">
-        <label for="presence">Serez-vous présent ?</label>
-        <select id="presence" name="presence" required>
-          <option value="Oui">Oui, avec grand plaisir !</option>
-          <option value="Non">Malheureusement non</option>
-        </select>
-      </div>
+<div class="form-group">
+  <label for="nom">Nom & Prénom :</label>
+  <input
+    type="text"
+    id="nom"
+    name="fi-sender-fullName"
+    required
+    placeholder="Votre nom et prénom"
+  >
+</div>
 
-      <div class="form-group">
-        <label for="invites">Nombre de personnes :</label>
-        <input
-          type="number"
-          id="invites"
-          name="nombre_personnes"
-          min="1"
-          value="1"
-        >
-      </div>
+<div class="form-group">
+  <label for="presence">Serez-vous présent ?</label>
+  <select id="presence" name="fi-select-presence" required>
+    <option value="Oui">Oui, avec grand plaisir !</option>
+    <option value="Non">Malheureusement non</option>
+  </select>
+</div>
 
-      <div class="form-group">
-        <label for="message">Un petit mot ou régime alimentaire spécifique ?</label>
-        <textarea
-          id="message"
-          name="message"
-          rows="4"
-          placeholder="Allergies, choix du plat..."
-        ></textarea>
-      </div>
+<div class="form-group">
+  <label for="invites">Nombre de personnes :</label>
+  <input
+    type="number"
+    id="invites"
+    name="fi-number-nombre_personnes"
+    min="1"
+    value="1"
+  >
+</div>
+
+<div class="form-group">
+  <label for="message">Un petit mot ou régime alimentaire spécifique ?</label>
+  <textarea
+    id="message"
+    name="fi-text-message"
+    rows="4"
+    placeholder="Allergies, choix du plat..."
+  ></textarea>
+</div>
 
       <button type="submit" id="btn-submit" class="btn">
         Envoyer ma réponse →
