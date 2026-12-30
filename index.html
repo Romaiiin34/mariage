@@ -721,55 +721,7 @@ section {
   items.forEach(el=>io.observe(el));
 </script>
 
-<script>
- const form = document.getElementById('my-rsvp-form');
-const responseMessage = document.getElementById('form-status');
-const submitButton = document.getElementById('btn-submit');
 
-form.addEventListener('submit', async function(e) {
-    e.preventDefault();
-
-    submitButton.disabled = true;
-    submitButton.textContent = 'Envoi en cours...';
-
-    responseMessage.style.display = 'none';
-
-    try {
-        const formData = new FormData(form);
-        const data = Object.fromEntries(formData.entries());
-
-        const response = await fetch(form.action, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-            },
-            body: JSON.stringify(data)
-        });
-
-        const result = await response.json();
-
-        if (!response.ok || result.success === false ||
-            result.success === "false") {
-            throw new Error(result.message || "Erreur d'envoi");
-        }
-
-        responseMessage.textContent =
-            '✨ Merci ! Votre réponse a bien été envoyée !';
-
-        responseMessage.style.display = 'block';
-        form.reset();
-
-    } catch (error) {
-        alert('Oups ! Impossible d’envoyer votre réponse. Veuillez réessayer.');
-        console.error('Erreur formulaire :', error);
-
-    } finally {
-        submitButton.disabled = false;
-        submitButton.textContent = 'Envoyer ma réponse →';
-    }
-});
-</script>
   <script>
 document.addEventListener("DOMContentLoaded", function () {
 
