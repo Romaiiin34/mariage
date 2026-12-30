@@ -617,15 +617,23 @@ section {
     <p>Merci de nous indiquer si vous serez parmi nous avant le 1er Mars 2027.</p>
   </div>
 
-  <!-- L'encadré du formulaire -->
   <div class="form-card">
-    <form id="my-rsvp-form" action="https://formsubmit.co/ajax/ho96ba@gmail.com" method="POST" class="form-rsvp">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_subject" value="Nouvelle réponse de Présence à notre Mariage">
+    <form
+      id="my-rsvp-form"
+      class="form-rsvp"
+      action="https://forminit.com/f/nzkr8wyz4bg"
+      method="POST"
+    >
 
       <div class="form-group">
         <label for="nom">Nom & Prénom :</label>
-        <input type="text" id="nom" name="nom" required placeholder="Votre nom et prénom">
+        <input
+          type="text"
+          id="nom"
+          name="nom"
+          required
+          placeholder="Votre nom et prénom"
+        >
       </div>
 
       <div class="form-group">
@@ -638,20 +646,36 @@ section {
 
       <div class="form-group">
         <label for="invites">Nombre de personnes :</label>
-        <input type="number" id="invites" name="nombre_personnes" min="1" value="1">
+        <input
+          type="number"
+          id="invites"
+          name="nombre_personnes"
+          min="1"
+          value="1"
+        >
       </div>
 
       <div class="form-group">
         <label for="message">Un petit mot ou régime alimentaire spécifique ?</label>
-        <textarea id="message" name="message" rows="4" placeholder="Allergies, choix du plat..."></textarea>
+        <textarea
+          id="message"
+          name="message"
+          rows="4"
+          placeholder="Allergies, choix du plat..."
+        ></textarea>
       </div>
 
-      <button type="submit" id="btn-submit" class="btn">Envoyer ma réponse →</button>
-      
-      <!-- Zone du message de confirmation (cachée par défaut) -->
-      <div id="form-status" style="display: none; text-align: center; margin-top: 15px; font-weight: bold; color: #2e7d32;">
-        ✨ Merci, message envoyé avec succès !
-      </div>
+      <button type="submit" id="btn-submit" class="btn">
+        Envoyer ma réponse →
+      </button>
+
+      <div
+        id="form-status"
+        style="display:none; text-align:center; margin-top:15px; font-weight:bold;"
+        role="status"
+        aria-live="polite"
+      ></div>
+
     </form>
   </div>
 </section>
@@ -746,6 +770,53 @@ form.addEventListener('submit', async function(e) {
     }
 });
 </script>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
 
+  const form = document.getElementById("my-rsvp-form");
+  const button = document.getElementById("btn-submit");
+  const status = document.getElementById("form-status");
+
+  if (!form) return;
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    button.disabled = true;
+    button.textContent = "Envoi en cours...";
+    status.style.display = "none";
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: {
+          "Accept": "application/json"
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error("Erreur lors de l'envoi");
+      }
+
+      status.style.display = "block";
+      status.style.color = "#2e7d32";
+      status.textContent = "✨ Merci, votre réponse a bien été envoyée !";
+
+      form.reset();
+
+    } catch (error) {
+      status.style.display = "block";
+      status.style.color = "#c62828";
+      status.textContent = "Une erreur est survenue. Merci de réessayer.";
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Envoyer ma réponse →";
+    }
+  });
+
+});
+  </script>
 </body>
 </html>
